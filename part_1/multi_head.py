@@ -8,7 +8,7 @@ class MultiHeadSelfAttention(nn.Module):
     """1.4 Multi-head attention with explicit shape tracing.
 
     Dimensions (before masking):
-      x:      (B, T, d_model)
+      x:      (B, T, d_model) // sequence of tokens in embedding space 
       qkv:    (B, T, 3*d_model)
       view→   (B, T, 3, n_head, d_head)   where d_head = d_model // n_head
       split→  q,k,v each (B, T, n_head, d_head)
@@ -31,7 +31,7 @@ class MultiHeadSelfAttention(nn.Module):
     def forward(self, x: torch.Tensor):  # (B,T,d_model)
         B, T, C = x.shape
         qkv = self.qkv(x)                          # (B,T,3*C)
-        qkv = qkv.view(B, T, 3, self.n_head, self.d_head)  # (B,T,3,heads,dim)
+        qkv = qkv.view(B, T, 3, self.n_head, self.d_head)  # (B,T,3,heads,dim) the 3 is for q,k,v which we will split next
         if self.trace_shapes:
             print("qkv view:", qkv.shape)
         q, k, v = qkv.unbind(dim=2)               # each: (B,T,heads,dim)

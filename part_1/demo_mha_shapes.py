@@ -34,7 +34,7 @@ if __name__ == "__main__":
 
     q, k, v = qkv.unbind(dim=2)
     log(f"q,k,v split:       q={tuple(q.shape)} k={tuple(k.shape)} v={tuple(v.shape)}")
-
+ 
     q = q.transpose(1, 2)
     k = k.transpose(1, 2)
     v = v.transpose(1, 2)
